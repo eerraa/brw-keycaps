@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "brw-keycaps"
+version = "0.1.0"
+description = "Mechanical keyboard keycap placement (14x14 plate cutout detection, KLE JSON, GMK/Cherry OG colorways) built on blender-render-workbench Tier-1 SDK"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+dependencies = [
+    "blender-render-workbench>=0.1.0,<0.2",
+    "numpy>=2.0.0",
+    "platformdirs>=4.3.0",
+    "trimesh>=4.6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pyyaml>=6.0",
+    "ruff>=0.9.0",
+]
+
+[project.scripts]
+brw-keycaps = "brw_keycaps.cli:main"
+
+[tool.uv.sources]
+blender-render-workbench = { git = "https://github.com/eerraa/blender-render-workbench.git" }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/brw_keycaps"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

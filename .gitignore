@@ -1,0 +1,12 @@
+# Python / tooling
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# Cached third-party STEP geometry (downloaded on demand from hineybush/CherryMX)
+/assets/keycaps/cherry_hineybush/

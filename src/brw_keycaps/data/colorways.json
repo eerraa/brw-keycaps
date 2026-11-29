@@ -1,0 +1,88 @@
+{
+  "classic-retro": {
+    "name": "GMK Classic Retro (Two-Tone Beige)",
+    "description": "클래식 체리 OG / GMK Classic Retro 투톤 베이지 (Alpha L9 #D8D2C3, Mod U9 #ACA693, Legend CR #171718)",
+    "reference": "https://matrixzj.github.io/docs/gmk-keycaps/Classic-Retro-GeekHack-Pack/",
+    "surface": "gmk_abs",
+    "colors": {
+      "alpha": "#D8D2C3",
+      "alpha_legend": "#171718",
+      "mod": "#ACA693",
+      "mod_legend": "#171718",
+      "accent": "#ACA693",
+      "accent_legend": "#171718",
+      "space": "#D8D2C3"
+    }
+  },
+  "classic-retro-accent": {
+    "name": "GMK Classic Retro + GeekHack Red/Green Accents",
+    "description": "GMK Classic Retro 투톤 베이지 + 클래식 레드 Esc(RO2) 액센트",
+    "reference": "https://matrixzj.github.io/docs/gmk-keycaps/Classic-Retro-GeekHack-Pack/",
+    "surface": "gmk_abs",
+    "colors": {
+      "alpha": "#D8D2C3",
+      "alpha_legend": "#171718",
+      "mod": "#ACA693",
+      "mod_legend": "#171718",
+      "accent": "#C92A2A",
+      "accent_legend": "#F5F2EA",
+      "space": "#D8D2C3"
+    }
+  },
+  "9009": {
+    "name": "GMK 9009",
+    "description": "클래식 베이지 L9/U9 + 파스텔 세이지 그린 액센트",
+    "surface": "gmk_abs",
+    "colors": {
+      "alpha": "#D8D2C3",
+      "alpha_legend": "#171718",
+      "mod": "#ACA693",
+      "mod_legend": "#171718",
+      "accent": "#76987B",
+      "accent_legend": "#171718",
+      "space": "#D8D2C3"
+    }
+  },
+  "wob": {
+    "name": "GMK White on Black (WoB)",
+    "description": "GMK 클래식 화이트 온 블랙 (CR #171718 / WS1 #F7F2EA)",
+    "surface": "gmk_abs",
+    "colors": {
+      "alpha": "#171718",
+      "alpha_legend": "#F2EDE4",
+      "mod": "#171718",
+      "mod_legend": "#F2EDE4",
+      "accent": "#171718",
+      "accent_legend": "#F2EDE4",
+      "space": "#171718"
+    }
+  },
+  "bow": {
+    "name": "GMK Minimal / Black on White (BoW)",
+    "description": "GMK 미니멀 블랙 온 화이트 (WS1 #F4F0E8 / CR #171718)",
+    "surface": "gmk_abs",
+    "colors": {
+      "alpha": "#F0ECE4",
+      "alpha_legend": "#171718",
+      "mod": "#F0ECE4",
+      "mod_legend": "#171718",
+      "accent": "#F0ECE4",
+      "accent_legend": "#171718",
+      "space": "#F0ECE4"
+    }
+  },
+  "dolch": {
+    "name": "GMK Dolch",
+    "description": "클래식 돌치 투톤 차콜/그레이 (N9 / CC / CP + 레드 Esc)",
+    "surface": "gmk_abs",
+    "colors": {
+      "alpha": "#4A4D4E",
+      "alpha_legend": "#E1DBD1",
+      "mod": "#2F3132",
+      "mod_legend": "#E1DBD1",
+      "accent": "#B82925",
+      "accent_legend": "#F2EDE4",
+      "space": "#4A4D4E"
+    }
+  }
+}

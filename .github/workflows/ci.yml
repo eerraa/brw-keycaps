@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-wheel:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Sync dependencies (including dev)
+        run: uv sync --extra dev
+
+      - name: Lint (ruff)
+        run: uv run ruff check src tests
+
+      - name: Run unit tests (pytest)
+        run: uv run pytest -v
+
+      - name: Wheel packaging smoke test (end-user install)
+        shell: bash
+        run: |
+          set -euo pipefail
+          TMP_SMOKE="$(mktemp -d)"
+          trap 'rm -rf "$TMP_SMOKE"' EXIT
+          uv build --wheel --out-dir "$TMP_SMOKE/dist"
+          WHL="$(ls "$TMP_SMOKE"/dist/*.whl | head -n 1)"
+          uv venv --python 3.12 "$TMP_SMOKE/venv"
+          if [ -x "$TMP_SMOKE/venv/Scripts/python.exe" ]; then
+            PY="$TMP_SMOKE/venv/Scripts/python.exe"
+            BIN="$TMP_SMOKE/venv/Scripts/brw-keycaps.exe"
+          else
+            PY="$TMP_SMOKE/venv/bin/python"
+            BIN="$TMP_SMOKE/venv/bin/brw-keycaps"
+          fi
+          uv pip install --python "$PY" "git+https://github.com/eerraa/blender-render-workbench.git" "$WHL"
+          (
+            cd "$TMP_SMOKE"
+            "$BIN" presets > "$TMP_SMOKE/presets.json"
+            "$PY" -c 'import json, sys; d=json.load(open(sys.argv[1], encoding="utf-8")); assert len(d["layouts"]) >= 1 and len(d["colorways"]) >= 6, d' "$TMP_SMOKE/presets.json"
+          )
